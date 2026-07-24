@@ -1,5 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const dotenv = require('dotenv');
 const productRoutes = require('./routes/product.route.js');
 const Product = require('./models/product.model.js');
 const app = express();
@@ -15,7 +16,9 @@ app.get('/', (req, res) => {
     res.send("Hello from Node API Server");
 });
 
-mongoose.connect("mongodb+srv://ryanjwolver_db_user:XiZN4W8Bh05BbH2I@backenddb.w4wukov.mongodb.net/?appName=BackendDB&retryWrites=true&w=majority")
+dotenv.config();
+
+mongoose.connect(process.env.MONGODB_URI)
     .then(() => {
         console.log("Connected to MongoDB");
         app.listen(3000, () => {
